@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="微信二维码占位图">
+  <defs>
+    <pattern id="modules" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#FFFFFF" />
+      <rect x="0" y="0" width="10" height="10" fill="#111827" />
+      <rect x="10" y="10" width="10" height="10" fill="#111827" />
+    </pattern>
+  </defs>
+
+  <rect width="400" height="400" rx="16" fill="#FFFFFF" />
+  <rect x="1" y="1" width="398" height="398" rx="16" fill="none" stroke="#E5E7EB" stroke-width="2" />
+
+  <!-- 二维码模块区域 -->
+  <rect x="40" y="40" width="320" height="320" fill="url(#modules)" />
+
+  <!-- 三个定位角 -->
+  <g fill="#FFFFFF">
+    <rect x="36" y="36" width="84" height="84" />
+    <rect x="280" y="36" width="84" height="84" />
+    <rect x="36" y="280" width="84" height="84" />
+  </g>
+  <g fill="#111827">
+    <rect x="40" y="40" width="76" height="76" />
+    <rect x="284" y="40" width="76" height="76" />
+    <rect x="40" y="284" width="76" height="76" />
+  </g>
+  <g fill="#FFFFFF">
+    <rect x="56" y="56" width="44" height="44" />
+    <rect x="300" y="56" width="44" height="44" />
+    <rect x="56" y="300" width="44" height="44" />
+  </g>
+  <g fill="#111827">
+    <rect x="68" y="68" width="20" height="20" />
+    <rect x="312" y="68" width="20" height="20" />
+    <rect x="68" y="312" width="20" height="20" />
+  </g>
+
+  <!-- 中心占位说明 -->
+  <rect x="112" y="152" width="176" height="96" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 6" />
+  <text x="200" y="186" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="700" fill="#111827">微信二维码占位</text>
+  <text x="200" y="212" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#475569">请替换为真实客服二维码</text>
+  <text x="200" y="232" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9" fill="#94A3B8">contact-qrcode.png</text>
+</svg>

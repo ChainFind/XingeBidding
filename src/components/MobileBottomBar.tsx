@@ -1,0 +1,37 @@
+import { MessageCircle, Sparkles } from "lucide-react";
+import { useApp } from "@/context/AppContext";
+import { trackEvent } from "@/lib/analytics";
+
+/** 移动端固定在底部的转化操作栏，桌面端隐藏 */
+export function MobileBottomBar() {
+  const { openContact, openTrial } = useApp();
+
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-md md:hidden">
+      <div className="flex items-stretch gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            trackEvent("mobile_bar_click", { target: "contact" });
+            openContact({ mode: "consult" });
+          }}
+          className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-brand/30 bg-brand-light text-sm font-medium text-brand-dark transition-colors active:bg-brand-light/70"
+        >
+          <MessageCircle className="size-4" strokeWidth={2.2} />
+          咨询客服
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            trackEvent("mobile_bar_click", { target: "trial" });
+            openTrial("mobile_trial_click");
+          }}
+          className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand text-sm font-medium text-white shadow-[0_8px_20px_-10px_rgba(37,99,235,0.9)] transition-colors active:bg-brand-dark"
+        >
+          <Sparkles className="size-4" strokeWidth={2.2} />
+          免费体验
+        </button>
+      </div>
+    </div>
+  );
+}
