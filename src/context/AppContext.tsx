@@ -7,22 +7,26 @@ import {
   type ReactNode,
 } from "react";
 import { ContactModal, type ContactRequest } from "@/components/ContactModal";
-import { siteConfig, trialFallbackMessage } from "@/config/site";
+import { downloadFallbackMessage, siteConfig } from "@/config/site";
 import { useToast } from "@/context/ToastContext";
 import { trackEvent, type AnalyticsEventName } from "@/lib/analytics";
 
 type AppContextValue = {
   openContact: (request?: Omit<ContactRequest, "mode"> & { mode?: ContactRequest["mode"] }) => void;
   closeContact: () => void;
-  /** 打开现有产品系统；未配置地址时给出提示，不会跳转空白页 */
-  openTrial: (source?: AnalyticsEventName) => void;
-  openLogin: () => void;
+  /** 下载客户端安装包；未配置地址时提示联系客服，不会跳转空白页 */
+  openDownload: (source?: AnalyticsEventName) => void;
 };
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-function openInNewTab(url: string) {
-  window.open(url, "_blank", "noopener,noreferrer");
+function triggerDownload(url: string) {
+  // 安装包 / 网盘直链统一走新窗口，避免被浏览器当作页面跳转拦截
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.click();
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
@@ -47,14 +51,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const closeContact = useCallback(() => setContactOpen(false), []);
 
-  const openTrial = useCallback<AppContextValue["openTrial"]>(
-    (source = "hero_trial_click") => {
+  const openDownload = useCallback<AppContextValue["openDownload"]>(
+    (source = "hero_download_click") => {
       trackEvent(source);
-      if (siteConfig.systemUrl) {
-        openInNewTab(siteConfig.systemUrl);
+      if (siteConfig.downloadUrl) {
+        triggerDownload(siteConfig.downloadUrl);
         return;
       }
-      notify(trialFallbackMessage, {
+      notify(downloadFallbackMessage, {
         tone: "warning",
         action: {
           label: "联系客服",
@@ -65,25 +69,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [notify, openContact],
   );
 
-  const openLogin = useCallback(() => {
-    trackEvent("header_login_click");
-    const url = siteConfig.loginUrl || siteConfig.systemUrl;
-    if (url) {
-      openInNewTab(url);
-      return;
-    }
-    notify("登录入口正在配置中，请联系微信客服获取账号。", {
-      tone: "warning",
-      action: {
-        label: "联系客服",
-        onClick: () => openContact({ mode: "consult" }),
-      },
-    });
-  }, [notify, openContact]);
-
   const value = useMemo(
-    () => ({ openContact, closeContact, openTrial, openLogin }),
-    [openContact, closeContact, openTrial, openLogin],
+    () => ({ openContact, closeContact, openDownload }),
+    [openContact, closeContact, openDownload],
   );
 
   return (

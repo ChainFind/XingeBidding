@@ -49,14 +49,14 @@ export function PricingSection() {
         <SectionHeading
           eyebrow="价格方案"
           title="选择适合你的套餐，从一次真实的投标开始"
-          description="三档套餐覆盖个人、中小企业与企业客户。所有套餐均为人工开通，可先联系客服确认权益后再购买。"
+          description="三档套餐覆盖个人、中小企业与企业客户。客户端下载安装后，由客服人工开通授权，可先确认权益后再购买。"
         />
 
         <div className="mt-8 flex flex-col items-center gap-3">
           <PricingToggle value={cycle} onChange={handleCycleChange} />
           <p className="text-xs text-ink-muted">
             {cycle === "monthly"
-              ? "按月付费，适合先试用一段时间"
+              ? "按月付费，适合阶段性投标安排"
               : "按年付费，整体费用低于按月支付"}
             ，价格以客服最终确认为准。
           </p>

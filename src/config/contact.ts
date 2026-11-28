@@ -13,7 +13,7 @@ export const contactConfig = {
   serviceTime: "工作日 9:00 - 18:00",
   /** 购买咨询弹窗标题与说明 */
   purchaseModalTitle: "选择信鸽投标，开启高效投标工作。",
-  purchaseModalSubtitle: "请添加微信咨询套餐开通事宜。",
+  purchaseModalSubtitle: "请添加微信咨询套餐与客户端授权开通。",
 } as const;
 
 export const contactPlaceholder = "待填写";

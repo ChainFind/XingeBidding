@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { Check, Download, Sparkles } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { ProductScreenshot } from "@/components/ScreenshotViewer";
@@ -15,7 +15,7 @@ const sellingPoints = [
 ];
 
 export function HeroSection() {
-  const { openTrial } = useApp();
+  const { openDownload } = useApp();
 
   return (
     <section
@@ -69,10 +69,10 @@ export function HeroSection() {
               <Button
                 size="lg"
                 className="w-full sm:w-auto"
-                onClick={() => openTrial("hero_trial_click")}
+                onClick={() => openDownload("hero_download_click")}
               >
-                免费体验
-                <ArrowRight className="size-4" strokeWidth={2.2} />
+                下载客户端
+                <Download className="size-4" strokeWidth={2.2} />
               </Button>
               <Button
                 variant="secondary"
@@ -90,7 +90,7 @@ export function HeroSection() {
             </div>
 
             <p className="mt-4 text-xs leading-6 text-ink-muted">
-              适用于中小企业、投标专员及企业商务团队。
+              客户端安装使用，下载后添加微信客服开通授权。适用于中小企业、投标专员及企业商务团队。
             </p>
           </div>
 

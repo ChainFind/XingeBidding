@@ -1,13 +1,13 @@
 # 信鸽投标 · 官方产品营销网站（V1.1）
 
-信鸽投标（Xinge Bid）官网，纯静态单页营销站。品牌展示、产品营销、套餐销售、客户获客，无后端、无数据库、无在线支付。
+信鸽投标（Xinge Bid）官网，纯静态单页营销站。品牌展示、产品营销、客户端下载、套餐销售与客户获客，无后端、无数据库、无在线支付。产品形态为**客户端本地安装**，官网不提供网页版登录与在线试用，授权由客服人工开通。
 
 - 品牌口号：让 AI 帮你写标书，让每一次投标更高效。
 - 技术栈：React 18 + TypeScript + Vite 5 + Tailwind CSS 3 + Lucide React
 - 构建产物：`dist/`（可直接托管到 OSS / COS / Vercel / Netlify / Nginx）
 
 > 当前状态：页面、交互、价格与转化流程已完成，可直接构建部署。
-> **上线前需要补全真实截图、系统地址、微信二维码与联系方式**，见「六、上线前必须完成的配置」。
+> **上线前需要补全客户端安装包下载地址、微信二维码与联系方式**，见「六、上线前必须完成的配置」。
 
 ---
 
@@ -80,9 +80,9 @@ src/
 │   ├── faq.ts             # FAQ 问答
 │   ├── navigation.ts      # 顶部导航 + 页脚导航
 │   ├── pricing.ts         # 三档套餐、价格、权益
-│   └── site.ts            # 品牌、系统地址、登录地址、备案号
+│   └── site.ts            # 品牌、安装包下载地址、备案号
 ├── context/
-│   ├── AppContext.tsx     # 免费体验 / 登录 / 咨询弹窗统一入口
+│   ├── AppContext.tsx     # 客户端下载 / 咨询弹窗统一入口
 │   └── ToastContext.tsx   # 轻提示
 ├── hooks/                 # useInView / useTrackView / 滚动与锚点
 ├── lib/                   # analytics 埋点、copy 复制、cn 类名合并
@@ -93,8 +93,8 @@ src/
 
 public/
 ├── images/logo.svg
-├── images/ai-writing.svg       # ⚠️ 产品截图占位，上线前替换
-├── images/bid-review.svg       # ⚠️ 产品截图占位，上线前替换
+├── images/ai-writing.png       # 真实产品截图（3181×1901）
+├── images/bid-review.png       # 真实产品截图（3193×1855）
 ├── images/contact-qrcode.svg   # ⚠️ 微信二维码占位，上线前替换
 ├── favicon.svg
 ├── robots.txt
@@ -112,12 +112,14 @@ public/
 | 字段 | 说明 |
 |---|---|
 | `brandName` / `englishName` / `slogan` | 品牌名、英文名、口号 |
-| `systemUrl` | 现有产品系统地址，「免费体验」按钮跳转目标 |
-| `loginUrl` | 登录地址，留空时回退到 `systemUrl` |
+| `downloadUrl` | 客户端安装包下载地址（exe 直链或网盘链接），「下载客户端」按钮跳转目标 |
+| `downloadVersion` | 安装包展示版本号，用于下载相关文案 |
 | `logo` / `favicon` | Logo 与站点图标路径 |
 | `icp` | ICP 备案号，填写后显示在页脚 |
 
-> `systemUrl` 为空时，点击「免费体验 / 登录系统」不会跳转空白页，而是弹出提示「产品体验入口正在配置，请联系微信客服。」并提供「联系客服」快捷入口（符合方案 6.3）。
+> `downloadUrl` 为空时，点击「下载客户端」不会跳转空白页，而是弹出提示「安装包下载地址正在配置，请联系微信客服获取安装包。」并提供「联系客服」快捷入口。
+>
+> 官网不设「登录系统」「免费体验」入口：产品为客户端安装模式，安装包下载后由客服人工开通授权。
 
 ### 2. 联系方式 — `src/config/contact.ts`
 
@@ -157,37 +159,41 @@ public/
 ### 4. 产品截图 — `src/config/assets.ts`
 
 ```ts
-aiWriting: { src: "/images/ai-writing.svg", alt: "...", title: "...", width: 1600, height: 1000 }
+aiWriting: { src: "/images/ai-writing.png", alt: "...", title: "...", width: 3181, height: 1901 }
+bidReview: { src: "/images/bid-review.png", alt: "...", title: "...", width: 3193, height: 1855 }
 ```
+
+`width` / `height` 必须与图片实际像素一致（用于提前占位、避免布局抖动）。
 
 ---
 
 ## 五、替换产品截图与二维码
 
-当前仓库里的 `ai-writing.svg` / `bid-review.svg` / `contact-qrcode.svg` 是**明确标注内容的占位图**，不会伪造产品界面。
+产品截图已替换为 `ai-writing.png` / `bid-review.png` 真实界面；`contact-qrcode.svg` 仍是**明确标注内容的占位图**。
 
-替换步骤：
+替换 / 更新截图的步骤：
 
-1. 将真实截图导出为 **1600×1000 左右、比例一致** 的 png，放入：
+1. 将真实截图导出为 png，放入：
    ```text
    public/images/ai-writing.png
    public/images/bid-review.png
    public/images/contact-qrcode.png   （建议 500×500，方形）
    ```
-2. 修改 `src/config/assets.ts` 与 `src/config/contact.ts` 中对应的 `src` 路径（改后缀为 `.png`）。
+2. 修改 `src/config/assets.ts` 与 `src/config/contact.ts` 中对应的 `src` 路径，并把 `width` / `height` 改成新图实际像素。
 3. `npm run build` 重新构建。
 
 图片展示使用 `object-contain`，不会拉伸变形；点击任意截图可打开大图预览（支持 Esc 关闭）。
+
+> ⚠️ 两张截图原始尺寸约 3200px 宽、单张 1.1~1.2MB，首屏加载偏重。若在意性能，可先压到 2000px 宽 / JPEG 85%（或 WebP），再同步改 `assets.ts` 中的 `src` 与宽高。
 
 ---
 
 ## 六、上线前必须完成的配置
 
 - [ ] 正式 Logo（`public/images/logo.svg`，或改 `site.ts` 中 `logo`）
-- [ ] 现有产品系统地址（`site.ts → systemUrl`）
-- [ ] 登录地址（`site.ts → loginUrl`）
+- [ ] 客户端安装包下载地址 + 版本号（`site.ts → downloadUrl` / `downloadVersion`）
 - [ ] 微信二维码 + 微信号 + 联系电话 + 客服邮箱（`contact.ts`）
-- [ ] 真实产品截图 2 张（`assets.ts`）
+- [x] 真实产品截图 2 张（`assets.ts`）
 - [ ] 最终套餐价格、使用额度与权益（`pricing.ts`）
 - [ ] ICP 备案号（`site.ts → icp`）
 - [ ] 站点域名：`index.html` 的 canonical / og:url、`public/robots.txt`、`public/sitemap.xml`
@@ -206,11 +212,11 @@ aiWriting: { src: "/images/ai-writing.svg", alt: "...", title: "...", width: 160
 
 | 事件 | 触发时机 |
 |---|---|
-| `hero_trial_click` | Hero 区「免费体验」 |
+| `hero_download_click` | Hero 区「下载客户端」 |
 | `hero_feature_click` | Hero 区「了解产品」 |
-| `header_trial_click` / `header_login_click` | 顶部导航转化按钮 |
+| `header_download_click` / `header_contact_click` | 顶部导航转化按钮 |
 | `writing_section_view` / `review_section_view` / `pricing_view` | 对应区块首次进入视口 |
-| `writing_trial_click` / `cta_trial_click` / `mobile_trial_click` | 各位置「免费体验」 |
+| `writing_download_click` / `cta_download_click` / `mobile_download_click` | 各位置「下载客户端」 |
 | `pricing_cycle_change` | 月付/年付切换 |
 | `pricing_purchase_click` | 套餐按钮（含 plan / cycle / price） |
 | `contact_qr_open` | 打开微信咨询弹窗（含 mode / plan） |
@@ -288,7 +294,7 @@ server {
 - `npm run build`：通过，产物 `dist/`（JS ~214KB / gzip ~67KB，CSS ~34KB / gzip ~6.5KB）
 - 自动化交互验收（Chrome Headless，桌面 1440×900）全部通过：
   - 单 H1、标题/meta、锚点、图片 alt 与加载
-  - 未配置系统地址时给出提示且不跳转
+  - 未配置下载地址时给出提示且不跳转
   - 月付 99/299/999、年付 990/2,990/9,990 正确切换
   - 立即购买 / 联系销售 分别打开购买弹窗与企业咨询弹窗
   - 未配置联系方式时复制给出提示；Esc 关闭弹窗
@@ -309,7 +315,7 @@ server {
 | `docs/screenshots/mobile-bottom.png` | 移动端底部悬浮栏 + 页脚 |
 | `docs/screenshots/contact-modal.png` | 购买咨询弹窗 |
 
-> 截图中的产品界面与二维码为占位图，替换真实素材后即可达到上线状态。
+> 截图中的微信二维码仍为占位图，替换真实素材后即可达到上线状态。
 
 ---
 
@@ -328,7 +334,8 @@ server {
 
 **本版本（V1.1）明确不做：**
 
-- 在线支付、自助注册、订单管理（购买流程为人工开通）
+- 在线支付、自助注册、订单管理（购买流程为人工开通授权）
+- 网页版在线体验与账号登录入口（产品为客户端安装模式）
 - 后台管理、数据库、接口服务
 - 多语言
 
@@ -336,5 +343,6 @@ server {
 
 - 接入统计平台（百度统计 / GA4 / 自建）
 - 增加隐私政策、服务条款独立页面
-- 套餐权益与实际账号额度打通，展示「可用次数」等具体指标
+- 套餐权益与客户端授权额度打通，展示「可用次数」等具体指标
+- 安装包 CDN / 对象存储分发与版本更新日志
 - 若后续支持团队协作，再在套餐中补充相关承诺

@@ -1,5 +1,5 @@
 export type AnalyticsEventName =
-  | "hero_trial_click"
+  | "hero_download_click"
   | "hero_feature_click"
   | "writing_section_view"
   | "review_section_view"
@@ -9,11 +9,11 @@ export type AnalyticsEventName =
   | "contact_qr_open"
   | "contact_wechat_copy"
   | "contact_phone_copy"
-  | "header_trial_click"
-  | "writing_trial_click"
-  | "cta_trial_click"
-  | "mobile_trial_click"
-  | "header_login_click"
+  | "header_download_click"
+  | "header_contact_click"
+  | "writing_download_click"
+  | "cta_download_click"
+  | "mobile_download_click"
   | "footer_contact_click"
   | "mobile_bar_click"
   | "pricing_plan_inquiry";

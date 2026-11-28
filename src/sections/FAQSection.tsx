@@ -19,7 +19,7 @@ export function FAQSection() {
               align="left"
               eyebrow="常见问题"
               title="购买前，你可能想先了解这些"
-              description="关于产品能力、开通方式和数据使用的常见疑问，这里先给出说明。"
+              description="关于产品能力、客户端下载安装、授权开通与数据使用的常见疑问，这里先给出说明。"
             />
 
             <div className="mt-8 rounded-card border border-line bg-surface-muted p-5">

@@ -1,7 +1,7 @@
 /**
  * 产品截图资源统一配置。
- * 正式上线前，把设计稿/真实截图放到 public/images/ 下并替换下面的 src 即可。
- * 建议尺寸：1600x1000，png 格式，不要拉伸变形。
+ * 真实截图放在 public/images/ 下，替换时同步修改 src 与 width/height（按图片实际像素）。
+ * 展示使用 object-contain，比例不一致也不会变形。
  */
 export type ScreenshotAsset = {
   src: string;
@@ -13,17 +13,17 @@ export type ScreenshotAsset = {
 
 export const screenshotAssets = {
   aiWriting: {
-    src: "/images/ai-writing.svg",
+    src: "/images/ai-writing.png",
     alt: "信鸽投标 AI 标书写作产品界面截图",
     title: "AI 标书写作 · 产品界面",
-    width: 1600,
-    height: 1000,
+    width: 3181,
+    height: 1901,
   },
   bidReview: {
-    src: "/images/bid-review.svg",
+    src: "/images/bid-review.png",
     alt: "信鸽投标 AI 标书审查产品界面截图",
     title: "AI 标书审查 · 产品界面",
-    width: 1600,
-    height: 1000,
+    width: 3193,
+    height: 1855,
   },
 } satisfies Record<string, ScreenshotAsset>;

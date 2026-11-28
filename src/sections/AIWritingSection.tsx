@@ -1,4 +1,4 @@
-import { ArrowRight, FileSearch2, ListFilter, ListTree, PenLine } from "lucide-react";
+import { ArrowRight, Download, FileSearch2, ListFilter, ListTree, PenLine } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/Reveal";
@@ -39,7 +39,7 @@ const stages = [
 ];
 
 export function AIWritingSection() {
-  const { openTrial } = useApp();
+  const { openDownload } = useApp();
   const trackRef = useTrackView<HTMLElement>("writing_section_view");
 
   return (
@@ -112,9 +112,9 @@ export function AIWritingSection() {
         </div>
 
         <div className="mt-8 flex justify-center">
-          <Button size="md" onClick={() => openTrial("writing_trial_click")}>
-            免费体验 AI 标书写作
-            <ArrowRight className="size-4" strokeWidth={2.2} />
+          <Button size="md" onClick={() => openDownload("writing_download_click")}>
+            下载客户端，开始写标书
+            <Download className="size-4" strokeWidth={2.2} />
           </Button>
         </div>
       </Container>

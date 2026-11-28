@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
-import { Menu, Sparkles, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
 import { navItems } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { useActiveSection, useScrolled } from "@/hooks/useUi";
 import { useApp } from "@/context/AppContext";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
 export function Header() {
-  const { openTrial, openLogin } = useApp();
+  const { openDownload, openContact } = useApp();
   const scrolled = useScrolled(8);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeId = useActiveSection(navItems.map((item) => item.id));
@@ -82,18 +83,21 @@ export function Header() {
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <button
             type="button"
-            onClick={openLogin}
+            onClick={() => {
+              trackEvent("header_contact_click");
+              openContact({ mode: "consult" });
+            }}
             className="rounded-lg px-3 py-2 text-[14px] text-ink-body transition-colors hover:text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
           >
-            登录系统
+            咨询客服
           </button>
           <Button
             size="sm"
-            onClick={() => openTrial("header_trial_click")}
+            onClick={() => openDownload("header_download_click")}
             className="gap-1.5"
           >
-            <Sparkles className="size-4" strokeWidth={2} />
-            免费体验
+            <Download className="size-4" strokeWidth={2} />
+            下载客户端
           </Button>
         </div>
 
@@ -140,11 +144,11 @@ export function Header() {
               className="w-full"
               onClick={() => {
                 setMobileOpen(false);
-                openTrial("header_trial_click");
+                openDownload("header_download_click");
               }}
             >
-              <Sparkles className="size-4" strokeWidth={2} />
-              免费体验
+              <Download className="size-4" strokeWidth={2} />
+              下载客户端
             </Button>
             <Button
               variant="secondary"
@@ -152,10 +156,11 @@ export function Header() {
               className="w-full"
               onClick={() => {
                 setMobileOpen(false);
-                openLogin();
+                trackEvent("header_contact_click");
+                openContact({ mode: "consult" });
               }}
             >
-              登录系统
+              咨询客服
             </Button>
           </div>
         </Container>

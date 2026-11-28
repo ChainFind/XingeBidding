@@ -41,7 +41,7 @@ const modeCopy: Record<
   },
   consult: {
     title: "咨询信鸽投标",
-    subtitle: "添加微信，了解套餐详情及产品开通方式。",
+    subtitle: "添加微信，了解套餐详情及客户端安装与授权方式。",
   },
 };
 
@@ -107,7 +107,7 @@ export function ContactModal({ open, request, onClose }: ContactModalProps) {
           <span className="grid size-6 place-items-center rounded-full bg-brand-light">
             <MessageCircle className="size-3.5" strokeWidth={2.2} />
           </span>
-          信鸽投标 · 人工开通
+          信鸽投标 · 下载安装 + 人工授权
         </div>
 
         <h3 className="mt-3 pr-6 text-xl font-semibold leading-8 text-ink">
@@ -120,7 +120,7 @@ export function ContactModal({ open, request, onClose }: ContactModalProps) {
             <div>
               <p className="text-sm font-semibold text-ink">{plan.name}</p>
               <p className="mt-0.5 text-xs text-ink-body">
-                {cycle === "monthly" ? "月付" : "年付"} · 人工开通
+                {cycle === "monthly" ? "月付" : "年付"} · 含授权开通
               </p>
             </div>
             <p className="text-lg font-semibold text-brand-dark">

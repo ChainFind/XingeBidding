@@ -23,9 +23,9 @@ const tabs = [
 ] as const;
 
 const trustPoints = [
-  { icon: MonitorCheck, text: "产品界面截图，非效果示意图" },
+  { icon: MonitorCheck, text: "真实产品界面截图，非效果示意图" },
   { icon: ShieldCheck, text: "审查结论辅助参考，人工最终确认" },
-  { icon: CheckCircle2, text: "支持 PC 与常用浏览器访问" },
+  { icon: CheckCircle2, text: "客户端本地安装使用，非网页版" },
 ];
 
 export function ProductShowcaseSection() {
