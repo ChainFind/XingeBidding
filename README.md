@@ -29,9 +29,8 @@
 | 10 | 产品优势 | `sections/AdvantagesSection.tsx` |
 | 11 | 应用场景 | `sections/ScenariosSection.tsx` |
 | 12 | 价格套餐（月付/年付切换） | `sections/PricingSection.tsx` |
-| 13 | FAQ | `sections/FAQSection.tsx` |
-| 14 | 最终 CTA | `sections/CTASection.tsx` |
-| 15 | Footer | `components/Footer.tsx` |
+| 13 | 最终 CTA | `sections/CTASection.tsx` |
+| 14 | Footer | `components/Footer.tsx` |
 | - | 移动端底部悬浮栏 | `components/MobileBottomBar.tsx` |
 | - | 微信咨询弹窗（全局单例） | `components/ContactModal.tsx` |
 
@@ -43,7 +42,8 @@
 # Node.js LTS（建议 18 / 20 / 22）
 npm install
 npm run dev        # 开发预览 http://localhost:5173
-npm run build      # 类型检查 + 生产构建，输出 dist/
+npm run build      # 类型检查 + 生产构建 + 预渲染，输出 dist/
+npm run prerender  # 仅重跑预渲染（需先有 dist/）
 npm run preview    # 预览 dist/
 npm run typecheck  # 仅类型检查
 ```
@@ -64,7 +64,6 @@ src/
 │   ├── Button.tsx         # 主/次/幽灵按钮（按钮与链接两种形态）
 │   ├── Container.tsx      # 1280px 内容宽度容器
 │   ├── ContactModal.tsx   # 微信咨询弹窗（二维码 / 复制微信 / 复制电话）
-│   ├── FAQAccordion.tsx   # FAQ 手风琴（可访问性 aria 完整）
 │   ├── Footer.tsx
 │   ├── Header.tsx         # 吸顶导航 + 滚动高亮 + 移动端汉堡菜单
 │   ├── MobileBottomBar.tsx
@@ -77,7 +76,6 @@ src/
 ├── config/                # 全部可配置内容（改这里，不改组件）
 │   ├── assets.ts          # 产品截图路径与 alt
 │   ├── contact.ts         # 微信二维码 / 微信号 / 电话 / 邮箱 / 客服文案
-│   ├── faq.ts             # FAQ 问答
 │   ├── navigation.ts      # 顶部导航 + 页脚导航
 │   ├── pricing.ts         # 三档套餐、价格、权益
 │   └── site.ts            # 品牌、安装包下载地址、备案号
@@ -86,17 +84,25 @@ src/
 │   └── ToastContext.tsx   # 轻提示
 ├── hooks/                 # useInView / useTrackView / 滚动与锚点
 ├── lib/                   # analytics 埋点、copy 复制、cn 类名合并
-├── sections/              # 14 个页面区块
+├── sections/              # 13 个页面区块
 ├── styles/globals.css
 ├── App.tsx
-└── main.tsx
+├── entry-server.tsx       # 构建期预渲染入口（react-dom/server）
+└── main.tsx               # hydrateRoot / createRoot 自适应
+
+scripts/
+└── prerender.mjs          # 构建后把页面渲染成静态 HTML 写回 dist/index.html
 
 public/
-├── images/logo.svg
-├── images/ai-writing.png       # 真实产品截图（3181×1901）
-├── images/bid-review.png       # 真实产品截图（3193×1855）
+├── images/logo.png             # 品牌 Logo（256×256，绿色圆形徽标）
+├── images/ai-writing.png       # 真实产品截图（3192×1677）
+├── images/ai-writing.webp      # 同图 WebP 压缩版（1600×841，约 50KB，页面优先使用）
+├── images/bid-review.png       # 真实产品截图（3148×1677）
+├── images/bid-review.webp      # 同图 WebP 压缩版（1600×852，约 67KB）
+├── images/og-cover.png         # 社交分享封面 1200×630（微信 / X / 邮件）
 ├── images/contact-qrcode.svg   # ⚠️ 微信二维码占位，上线前替换
-├── favicon.svg
+├── favicon.png                 # 浏览器标签图标（由 Logo 导出）
+├── apple-touch-icon.png        # iOS 添加到主屏幕图标（180×180）
 ├── robots.txt
 └── sitemap.xml
 ```
@@ -159,8 +165,8 @@ public/
 ### 4. 产品截图 — `src/config/assets.ts`
 
 ```ts
-aiWriting: { src: "/images/ai-writing.png", alt: "...", title: "...", width: 3181, height: 1901 }
-bidReview: { src: "/images/bid-review.png", alt: "...", title: "...", width: 3193, height: 1855 }
+aiWriting: { src: "/images/ai-writing.png", webpSrc: "/images/ai-writing.webp", alt: "...", title: "...", width: 3192, height: 1677 }
+bidReview: { src: "/images/bid-review.png", webpSrc: "/images/bid-review.webp", alt: "...", title: "...", width: 3148, height: 1677 }
 ```
 
 `width` / `height` 必须与图片实际像素一致（用于提前占位、避免布局抖动）。
@@ -184,19 +190,22 @@ bidReview: { src: "/images/bid-review.png", alt: "...", title: "...", width: 319
 
 图片展示使用 `object-contain`，不会拉伸变形；点击任意截图可打开大图预览（支持 Esc 关闭）。
 
-> ⚠️ 两张截图原始尺寸约 3200px 宽、单张 1.1~1.2MB，首屏加载偏重。若在意性能，可先压到 2000px 宽 / JPEG 85%（或 WebP），再同步改 `assets.ts` 中的 `src` 与宽高。
+> 页面优先加载同名 `.webp`（约 100KB），PNG 仅作为老浏览器回退。替换截图时记得一并导出 WebP，命令见「八、SEO → 上线前必做」。
 
 ---
 
 ## 六、上线前必须完成的配置
 
-- [ ] 正式 Logo（`public/images/logo.svg`，或改 `site.ts` 中 `logo`）
+- [x] 正式 Logo（`public/images/logo.png`，如需替换改 `site.ts` 中 `logo`）
+- [ ] 主题色与 Logo 一致（`tailwind.config.js → brand / accent`）
 - [ ] 客户端安装包下载地址 + 版本号（`site.ts → downloadUrl` / `downloadVersion`）
 - [ ] 微信二维码 + 微信号 + 联系电话 + 客服邮箱（`contact.ts`）
 - [x] 真实产品截图 2 张（`assets.ts`）
 - [ ] 最终套餐价格、使用额度与权益（`pricing.ts`）
 - [ ] ICP 备案号（`site.ts → icp`）
 - [ ] 站点域名：`index.html` 的 canonical / og:url、`public/robots.txt`、`public/sitemap.xml`
+- [ ] 价格与 JSON-LD `offers` 一致（`pricing.ts` ↔ `index.html`）
+- [ ] `npm run build` 后确认 `dist/index.html` 内已包含正文（预渲染生效）
 - [ ] 隐私政策、用户协议、产品服务条款页面（如需挂页脚，可在 `Footer.tsx` 增补链接）
 - [ ] 浏览器 tab 标题与描述复核（`index.html`）
 
@@ -229,15 +238,57 @@ bidReview: { src: "/images/bid-review.png", alt: "...", title: "...", width: 319
 
 ## 八、SEO
 
-`index.html` 已内置：
+### 1. 已内置的 SEO 能力
 
-- 标题：`信鸽投标 - AI智能标书写作与标书审查系统`
-- 描述与关键词（按方案 8.2 / 8.3）
-- Open Graph / Twitter Card
-- `SoftwareApplication` JSON-LD 结构化数据
-- `robots.txt`、`sitemap.xml`
+**抓取与索引**
 
-> 部署到正式域名后，请把 `index.html` 中的 `https://www.xingebid.com`、`robots.txt`、`sitemap.xml` 替换为实际域名。
+- **构建期预渲染（最关键的改动）**：`npm run build` 在 `vite build` 之后会执行 `scripts/prerender.mjs`，用 `react-dom/server` 把整页渲染成静态 HTML 写回 `dist/index.html`。
+  - 部署后的 HTML 源码直接包含 H1/H2/全部正文/图片 alt，百度等不执行 JS 的爬虫也能完整抓取；
+  - 前端改为 `hydrateRoot` 接管，交互（弹窗/切换/动画）不变，但首屏不再白屏，LCP 更好；
+  - 开发环境（`npm run dev`）仍为纯客户端渲染，无需额外配置。
+- `robots.txt`：全站允许抓取 + 百度 `Host` 声明；
+- `sitemap.xml`：含 `lastmod` 与 **图片 sitemap**（产品截图/分享封面）。
+
+**页面基础信息**
+
+- `lang="zh-CN"`、唯一 `canonical`；
+- `title` / `description` / `keywords` / `author`；
+- `robots: index, follow, max-image-preview:large, max-snippet:-1`；
+- 百度移动适配声明 `applicable-device: pc,mobile`。
+
+**结构化数据（JSON-LD，`@graph`）**
+
+- `Organization`：品牌名 / Logo / 简介；
+- `WebSite` + `WebPage`：站点层级关系、主图、语言；
+- `SoftwareApplication`：应用分类、Windows 客户端、功能清单、截图、三档价格 `AggregateOffer`。
+  - ⚠️ 修改 `src/config/pricing.ts` 的价格后，请同步更新 `index.html` 里 JSON-LD 的 `offers`，两处必须一致。
+
+**社交分享**
+
+- Open Graph + Twitter Card，封面为专用的 `public/images/og-cover.png`（1200×630，品牌渐变 + 产品界面）；
+- 补齐 `og:image:alt` / `twitter:image` / `twitter:image:alt`，微信、X、Slack 等分享都有大图预览。
+
+**内容与性能（Core Web Vitals）**
+
+- 语义结构：单 `H1` → 区块 `H2` → 卡片 `H3`，`main` / `section` / `footer` 分区清晰；
+- 图片：优先加载 WebP（1.3MB → 50KB），PNG 作为回退，全部带 `width`/`height` 与 `alt`，非首屏 `loading="lazy"`；
+- 首屏主图 `preload` + `fetchpriority="high"` + `loading="eager"`，降低 LCP；
+- 入场动画改为 `.js .reveal` 才隐藏，无 JS / 爬虫环境下正文默认可见（避免 `opacity:0` 影响索引与可访问性）。
+
+### 2. 上线前必做
+
+1. 域名：把 `index.html` / `robots.txt` / `sitemap.xml` 中的 `https://www.xingebid.com` 换成实际域名；
+2. 在百度搜索资源平台 / Google Search Console 提交 `sitemap.xml`，并按需做域名验证（可把验证 meta 加到 `index.html`）；
+3. 服务端保证任意路径回退到 `index.html`（SPA 路由/锚点），404 返回真实 404 状态码；
+4. 如果有备案号，填入 `site.ts → icp`，页脚会自动展示并链接到工信部；
+5. 修改价格/套餐后同步 JSON-LD `offers`；
+6. 替换截图后：同时更新 `src/config/assets.ts` 的尺寸，并重新导出同名 `.webp`（见下方命令）。
+
+重新导出 WebP（macOS 自带 Python + Pillow）：
+
+```bash
+python3 -c "from PIL import Image; im=Image.open('public/images/ai-writing.png').convert('RGB'); w=1600; im.resize((w, round(im.height*w/im.width)), Image.LANCZOS).save('public/images/ai-writing.webp','WEBP',quality=86,method=6)"
+```
 
 ---
 
@@ -249,7 +300,7 @@ bidReview: { src: "/images/bid-review.png", alt: "...", title: "...", width: 319
 2. 将 `dist/` 内全部文件上传到 OSS / COS 根目录
 3. 配置静态网站托管：默认首页 `index.html`
 4. CDN 缓存建议：
-   - `index.html`：不缓存或 60s（便于发版即时生效）
+   - `index.html`：不缓存或 60s（内容已预渲染，发版需及时生效）
    - `/assets/*`：`max-age=31536000`（文件名带 hash，可长期缓存）
    - `/images/*`：`max-age=604800`
 5. 绑定已备案域名并开启 HTTPS
@@ -298,7 +349,7 @@ server {
   - 月付 99/299/999、年付 990/2,990/9,990 正确切换
   - 立即购买 / 联系销售 分别打开购买弹窗与企业咨询弹窗
   - 未配置联系方式时复制给出提示；Esc 关闭弹窗
-  - FAQ 展开、截图大图预览
+  - 截图大图预览、入场动画（滚动后 reveal）
   - 埋点写入 `dataLayer`
   - 桌面端无横向滚动、控制台无报错
 - 响应式检查：1440 / 834 / 390 三档宽度截图见 `docs/screenshots/`
@@ -321,11 +372,12 @@ server {
 
 ## 十一、设计规范落地
 
-- 主色 `#2563EB`，深蓝 `#1D4ED8`，浅蓝背景 `#EFF6FF`；正文 `#475569`，标题 `#111827`，边框 `#E5E7EB`（Tailwind 主题已内置 `brand / ink / surface / line / success`）
+- 主色 `#00916A`（取自 Logo 青绿），深色 `#00795D`（悬停 / 小号文字 / 图标底上的文字），浅色背景 `#E6F6F0`；金色点缀 `#C79A3C / #8A6420 / #FBF3DF`（取自 Logo 金色描边，用于「推荐」标签等）；正文 `#475569`，标题 `#111827`，边框 `#E5E7EB`（Tailwind 主题已内置 `brand / accent / ink / surface / line / success`）
+- 对比度：`brand` `#00916A` 与白字 3.99:1（仅满足大号文字 AA），因此正文级小字统一用 `brand-dark`（5.39:1，满足 AA）；`brand-dark` 在 `brand-light` 上 4.83:1。若需按钮白字也严格达 AA，可把按钮底色改用 `brand-dark`
 - 内容最大宽度 1280px，导航高度 72px（移动端 64px）
 - 字体：Inter → PingFang SC → Microsoft YaHei
 - 圆角：卡片 16px，按钮 12px
-- 动效仅保留：导航吸顶、平滑滚动、卡片轻微悬停、按钮变色、图片轻微放大、FAQ 展开、图片预览弹窗；并遵循 `prefers-reduced-motion`
+- 动效仅保留：导航吸顶、平滑滚动、卡片轻微悬停、按钮变色、图片轻微放大、图片预览弹窗；并遵循 `prefers-reduced-motion`
 - 未使用 3D、粒子背景、大幅度视差动画
 
 ---

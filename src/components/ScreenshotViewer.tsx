@@ -31,17 +31,22 @@ export function ProductScreenshot({
           aria-label={`查看大图：${asset.title}`}
           className="relative block w-full overflow-hidden rounded-card border border-line bg-white shadow-card transition-shadow duration-300 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
         >
-          <img
-            src={asset.src}
-            alt={asset.alt}
-            width={asset.width}
-            height={asset.height}
-            loading={priority ? "eager" : "lazy"}
-            className={cn(
-              "h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.012]",
-              imageClassName,
-            )}
-          />
+          <picture>
+            <source srcSet={asset.webpSrc} type="image/webp" />
+            <img
+              src={asset.src}
+              alt={asset.alt}
+              width={asset.width}
+              height={asset.height}
+              loading={priority ? "eager" : "lazy"}
+              decoding="async"
+              {...(priority ? { fetchpriority: "high" } : null)}
+              className={cn(
+                "h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.012]",
+                imageClassName,
+              )}
+            />
+          </picture>
           <span className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-white/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
             <Maximize2 className="size-3" strokeWidth={2.4} />
@@ -69,6 +74,7 @@ export function ProductScreenshot({
           <img
             src={asset.src}
             alt={asset.alt}
+            decoding="async"
             className="max-h-[80vh] w-full rounded-lg object-contain"
           />
         </div>

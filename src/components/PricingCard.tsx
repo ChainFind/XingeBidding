@@ -30,7 +30,7 @@ export function PricingCard({ plan, cycle, onSelect }: PricingCardProps) {
       )}
     >
       {isRecommended && plan.badge ? (
-        <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white shadow-[0_8px_18px_-8px_rgba(37,99,235,0.9)]">
+        <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full border border-accent/50 bg-accent-light px-3 py-1 text-xs font-semibold text-accent-dark shadow-[0_8px_18px_-10px_rgba(199,154,60,0.9)]">
           <Sparkles className="size-3" strokeWidth={2.4} />
           {plan.badge}
         </span>

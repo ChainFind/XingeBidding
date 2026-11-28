@@ -106,7 +106,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   toast.action?.onClick();
                   dismiss(toast.id);
                 }}
-                className="shrink-0 rounded-lg px-2 py-1 text-sm font-medium text-brand hover:bg-brand-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                className="shrink-0 rounded-lg px-2 py-1 text-sm font-medium text-brand-dark hover:bg-brand-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
               >
                 {toast.action.label}
               </button>

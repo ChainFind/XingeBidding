@@ -5,9 +5,15 @@ export default {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#2563EB",
-          dark: "#1D4ED8",
-          light: "#EFF6FF",
+          DEFAULT: "#00916A",
+          dark: "#00795D",
+          light: "#E6F6F0",
+        },
+        /** 取自 Logo 金色描边，用于推荐标签等点缀 */
+        accent: {
+          DEFAULT: "#C79A3C",
+          dark: "#8A6420",
+          light: "#FBF3DF",
         },
         ink: {
           DEFAULT: "#111827",
@@ -40,7 +46,7 @@ export default {
       boxShadow: {
         card: "0 1px 2px 0 rgba(17, 24, 39, 0.04), 0 8px 24px -12px rgba(17, 24, 39, 0.10)",
         "card-hover":
-          "0 2px 4px 0 rgba(17, 24, 39, 0.05), 0 18px 40px -18px rgba(37, 99, 235, 0.28)",
+          "0 2px 4px 0 rgba(17, 24, 39, 0.05), 0 18px 40px -18px rgba(0, 145, 106, 0.24)",
         float: "0 24px 60px -24px rgba(17, 24, 39, 0.28)",
       },
       keyframes: {

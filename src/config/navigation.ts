@@ -10,7 +10,6 @@ export const navItems: NavItem[] = [
   { id: "ai-review", label: "AI标书审查" },
   { id: "advantages", label: "产品优势" },
   { id: "pricing", label: "价格方案" },
-  { id: "faq", label: "常见问题" },
 ];
 
 /** 页脚导航分组 */
@@ -29,7 +28,6 @@ export const footerNavGroups: { title: string; items: NavItem[] }[] = [
     items: [
       { id: "pricing", label: "价格方案" },
       { id: "scenarios", label: "应用场景" },
-      { id: "faq", label: "常见问题" },
       { id: "contact", label: "联系我们" },
     ],
   },

@@ -3,8 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#2563EB" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#00916A" />
+    <!-- 提前标记 JS 可用：无 JS / 爬虫环境下入场动画内容保持可见 -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <title>信鸽投标 - AI智能标书写作与标书审查系统</title>
     <meta
@@ -16,7 +21,22 @@
       content="AI标书,AI标书生成,AI智能标书,标书写作软件,AI标书审查,招标文件解析,投标文件生成,标书检查软件,标书制作软件下载,标书客户端"
     />
     <meta name="author" content="信鸽投标 Xinge Bid" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <!-- 百度移动适配：声明同时适配 PC 与移动端 -->
+    <meta name="applicable-device" content="pc,mobile" />
     <link rel="canonical" href="https://www.xingebid.com/" />
+
+    <!-- 首屏主图（LCP）预加载 -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/ai-writing.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -26,10 +46,14 @@
       property="og:description"
       content="从招标文件解析到标书智能生成，再到投标文件多维度审查，信鸽投标为企业提供客户端安装的一站式 AI 投标辅助工具。"
     />
-    <meta property="og:image" content="https://www.xingebid.com/images/ai-writing.png" />
+    <meta property="og:image" content="https://www.xingebid.com/images/og-cover.png" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="3181" />
-    <meta property="og:image:height" content="1901" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="信鸽投标：AI 智能标书写作与标书审查系统"
+    />
     <meta property="og:url" content="https://www.xingebid.com/" />
     <meta property="og:locale" content="zh_CN" />
 
@@ -40,24 +64,113 @@
       name="twitter:description"
       content="让 AI 帮你写标书，让每一次投标更高效。"
     />
+    <meta name="twitter:image" content="https://www.xingebid.com/images/og-cover.png" />
+    <meta
+      name="twitter:image:alt"
+      content="信鸽投标：AI 智能标书写作与标书审查系统"
+    />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "信鸽投标",
-        "alternateName": "Xinge Bid",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Windows",
-        "softwareVersion": "1.1",
-        "description": "客户端安装的 AI 智能标书编制与审查软件，提供招标文件智能解析、关键信息提取、标书大纲生成、AI标书写作及六大维度智能审查。",
-        "offers": {
-          "@type": "AggregateOffer",
-          "priceCurrency": "CNY",
-          "lowPrice": "99",
-          "highPrice": "999",
-          "offerCount": "3"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.xingebid.com/#organization",
+            "name": "信鸽投标",
+            "alternateName": "Xinge Bid",
+            "url": "https://www.xingebid.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.xingebid.com/images/logo.png",
+              "width": 256,
+              "height": 256
+            },
+            "description": "信鸽投标专注于 AI 智能标书编制与审查，为企业提供招标文件解析、标书大纲生成、AI 标书写作与多维度标书审查工具。"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.xingebid.com/#website",
+            "url": "https://www.xingebid.com/",
+            "name": "信鸽投标",
+            "description": "AI 智能标书写作与标书审查系统官网",
+            "inLanguage": "zh-CN",
+            "publisher": { "@id": "https://www.xingebid.com/#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://www.xingebid.com/#webpage",
+            "url": "https://www.xingebid.com/",
+            "name": "信鸽投标 - AI智能标书写作与标书审查系统",
+            "description": "客户端安装的 AI 智能标书编制与审查软件，提供招标文件智能解析、标书大纲生成、AI 标书写作及六大维度智能审查。",
+            "isPartOf": { "@id": "https://www.xingebid.com/#website" },
+            "about": { "@id": "https://www.xingebid.com/#software" },
+            "inLanguage": "zh-CN",
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://www.xingebid.com/images/og-cover.png",
+              "width": 1200,
+              "height": 630
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://www.xingebid.com/#software",
+            "name": "信鸽投标",
+            "alternateName": "Xinge Bid",
+            "url": "https://www.xingebid.com/",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "标书制作与审查软件",
+            "operatingSystem": "Windows",
+            "softwareVersion": "1.1",
+            "inLanguage": "zh-CN",
+            "description": "客户端安装的 AI 智能标书编制与审查软件，提供招标文件智能解析、关键信息提取、标书大纲生成、AI标书写作及六大维度智能审查。",
+            "featureList": [
+              "招标文件智能解析",
+              "关键信息自动提取",
+              "标书大纲生成",
+              "AI 智能标书写作",
+              "六大维度标书智能审查",
+              "企业知识库与资料管理",
+              "Word 文档导出"
+            ],
+            "screenshot": [
+              "https://www.xingebid.com/images/ai-writing.png",
+              "https://www.xingebid.com/images/bid-review.png"
+            ],
+            "publisher": { "@id": "https://www.xingebid.com/#organization" },
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "CNY",
+              "lowPrice": "99",
+              "highPrice": "999",
+              "offerCount": "3",
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "个人版（月付）",
+                  "price": "99",
+                  "priceCurrency": "CNY",
+                  "category": "个人版"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "专业版（月付）",
+                  "price": "299",
+                  "priceCurrency": "CNY",
+                  "category": "专业版"
+                },
+                {
+                  "@type": "Offer",
+                  "name": "企业版（月付）",
+                  "price": "999",
+                  "priceCurrency": "CNY",
+                  "category": "企业版"
+                }
+              ]
+            }
+          }
+        ]
       }
     </script>
   </head>

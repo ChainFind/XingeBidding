@@ -30,7 +30,7 @@
   }
 
   ::selection {
-    background-color: rgba(37, 99, 235, 0.16);
+    background-color: rgba(0, 145, 106, 0.16);
   }
 
   :focus-visible {
@@ -50,8 +50,14 @@
     background-size: 48px 48px;
   }
 
-  /* 入场动画：进入视口前隐藏，JS 添加 .reveal-visible 后淡入上移 */
+  /* 入场动画：仅在 JS 可用时隐藏（.js 由 index.html 内联脚本添加），
+     默认可见，保证预渲染 HTML / 无 JS 环境下正文不被 opacity:0 隐藏 */
   .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .reveal {
     opacity: 0;
     transform: translateY(16px);
     transition:
@@ -60,15 +66,15 @@
     will-change: opacity, transform;
   }
 
-  .reveal-visible {
+  .js .reveal-visible {
     opacity: 1;
     transform: translateY(0);
     will-change: auto;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .reveal,
-    .reveal-visible {
+    .js .reveal,
+    .js .reveal-visible {
       opacity: 1;
       transform: none;
       transition: none;
@@ -77,7 +83,7 @@
 
   /* 无 JS 时保证内容可见 */
   @media (scripting: none) {
-    .reveal {
+    .js .reveal {
       opacity: 1;
       transform: none;
     }

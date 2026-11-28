@@ -21,7 +21,7 @@ const sizeMap: Record<ButtonSize, string> = {
 
 const variantMap: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand text-white shadow-[0_10px_24px_-12px_rgba(37,99,235,0.9)] hover:bg-brand-dark active:translate-y-px",
+    "bg-brand text-white shadow-[0_10px_24px_-12px_rgba(0,145,106,0.9)] hover:bg-brand-dark active:translate-y-px",
   secondary:
     "bg-white text-ink border border-line hover:border-brand/50 hover:text-brand-dark hover:bg-brand-light/60",
   ghost: "bg-transparent text-ink-body hover:bg-brand-light hover:text-brand-dark",

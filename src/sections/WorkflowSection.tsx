@@ -49,7 +49,7 @@ export function WorkflowSection() {
             {steps.map((item, index) => (
               <Reveal key={item.step} as="li" delay={index * 70} className="relative">
                 <div className="flex items-center gap-3 lg:block">
-                  <span className="relative z-10 grid size-11 place-items-center rounded-full border border-brand/20 bg-white text-sm font-semibold text-brand-dark shadow-[0_4px_14px_-6px_rgba(37,99,235,0.6)]">
+                  <span className="relative z-10 grid size-11 place-items-center rounded-full border border-brand/20 bg-white text-sm font-semibold text-brand-dark shadow-[0_4px_14px_-6px_rgba(0,145,106,0.6)]">
                     {item.step}
                   </span>
                   <h3 className="mt-0 text-base font-semibold text-ink lg:mt-4">

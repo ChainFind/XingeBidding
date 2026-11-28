@@ -103,7 +103,7 @@ export function ContactModal({ open, request, onClose }: ContactModalProps) {
       className="sm:max-w-md"
     >
       <div className="px-6 pb-6 pt-8 sm:px-7">
-        <div className="flex items-center gap-2 text-xs font-medium text-brand">
+        <div className="flex items-center gap-2 text-xs font-medium text-brand-dark">
           <span className="grid size-6 place-items-center rounded-full bg-brand-light">
             <MessageCircle className="size-3.5" strokeWidth={2.2} />
           </span>

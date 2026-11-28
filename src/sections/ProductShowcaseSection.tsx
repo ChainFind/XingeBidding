@@ -60,7 +60,7 @@ export function ProductShowcaseSection() {
                   className={cn(
                     "rounded-full px-5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
                     isActive
-                      ? "bg-brand text-white shadow-[0_6px_16px_-8px_rgba(37,99,235,0.9)]"
+                      ? "bg-brand text-white shadow-[0_6px_16px_-8px_rgba(0,145,106,0.9)]"
                       : "text-ink-body hover:text-ink",
                   )}
                 >

@@ -34,7 +34,7 @@ export function PricingToggle({ value, onChange, className }: PricingToggleProps
               "relative inline-flex h-9 items-center gap-1.5 rounded-full px-5 text-sm font-medium transition-all duration-200",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
               active
-                ? "bg-brand text-white shadow-[0_6px_16px_-8px_rgba(37,99,235,0.9)]"
+                ? "bg-brand text-white shadow-[0_6px_16px_-8px_rgba(0,145,106,0.9)]"
                 : "text-ink-body hover:text-ink",
             )}
           >

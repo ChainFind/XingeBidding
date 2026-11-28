@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# 百度站长平台推荐：声明站点主域名
+Host: https://www.xingebid.com
+
 Sitemap: https://www.xingebid.com/sitemap.xml

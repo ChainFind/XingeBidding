@@ -38,7 +38,7 @@ export function PainPointsSection() {
     >
       <Container>
         <SectionHeading
-          eyebrow="常见问题"
+          eyebrow="投标痛点"
           title="标书编制，别再被繁琐的重复工作拖慢"
           description="投标的时间成本，往往不花在判断上，而是花在翻文件、找资料、改格式和反复检查上。"
         />

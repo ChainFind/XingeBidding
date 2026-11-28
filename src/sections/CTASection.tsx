@@ -60,7 +60,7 @@ export function CTASection() {
                 className="rounded-xl border border-line bg-white/80 px-4 py-3"
               >
                 <p className="flex items-center gap-2 text-xs font-semibold text-ink">
-                  <span className="text-brand">{item.step}</span>
+                  <span className="text-brand-dark">{item.step}</span>
                   {item.title}
                 </p>
                 <p className="mt-1 text-xs leading-5 text-ink-muted">{item.desc}</p>

@@ -11,8 +11,9 @@ export const siteConfig = {
   downloadUrl: "",
   /** 安装包展示版本号，用于下载区文案 */
   downloadVersion: "V1.1",
-  logo: "/images/logo.svg",
-  favicon: "/favicon.svg",
+  logo: "/images/logo.png",
+  /** 浏览器标签图标与分享图标 */
+  favicon: "/favicon.png",
   /** 页脚备案号，上线前填写 */
   icp: "",
   /** 公安备案号，可选 */

@@ -5,7 +5,6 @@ import { AdvantagesSection } from "@/sections/AdvantagesSection";
 import { AIReviewSection } from "@/sections/AIReviewSection";
 import { AIWritingSection } from "@/sections/AIWritingSection";
 import { CTASection } from "@/sections/CTASection";
-import { FAQSection } from "@/sections/FAQSection";
 import { HeroSection } from "@/sections/HeroSection";
 import { KnowledgeBaseSection } from "@/sections/KnowledgeBaseSection";
 import { PainPointsSection } from "@/sections/PainPointsSection";
@@ -36,7 +35,6 @@ export default function App() {
             <AdvantagesSection />
             <ScenariosSection />
             <PricingSection />
-            <FAQSection />
             <CTASection />
           </main>
 
