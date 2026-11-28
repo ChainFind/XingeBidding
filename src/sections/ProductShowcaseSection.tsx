@@ -37,8 +37,8 @@ export function ProductShowcaseSection() {
       <Container>
         <SectionHeading
           eyebrow="真实产品界面"
-          title="看到的就是你将会用到的界面"
-          description="下方为信鸽投标系统真实界面截图，点击可查看大图，了解每个环节的具体操作方式。"
+          title="所见即所得"
+          description="界面友好，细节可信"
         />
 
         <div className="mt-9 flex justify-center">

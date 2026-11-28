@@ -44,14 +44,12 @@ export function HeroSection() {
             </span>
 
             <h1 className="mt-5 text-balance text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-ink sm:text-[40px] lg:text-[52px]">
-              让 <span className="text-brand">AI</span> 帮你写标书，
-              <br />
-              让每一次投标更高效。
+              信鸽投标，<span className="text-brand">使命必达</span>。
             </h1>
 
             <p className="mt-5 max-w-xl text-[15px] leading-7 text-ink-body sm:text-base sm:leading-8">
               从招标文件智能解析、标书大纲生成、AI
-              智能编写，到投标文件多维度审查，信鸽投标帮助企业简化标书编制流程，提高投标工作效率。
+              智能编写，到投标文件多维度审查，信鸽投标简化标书编制流程，提高投标工作效率。
             </p>
 
             <ul className="mt-7 grid max-w-lg grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
@@ -109,7 +107,7 @@ export function HeroSection() {
         </div>
 
         <p className="mt-12 text-center text-xs text-ink-muted lg:mt-16">
-          {siteConfig.brandName} · {siteConfig.slogan}
+          {siteConfig.slogan}
         </p>
       </Container>
     </section>

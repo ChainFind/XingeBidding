@@ -61,7 +61,7 @@ export function AIReviewSection() {
             <SectionHeading
               align="left"
               eyebrow="核心能力 02 · AI 智能标书审查"
-              title="提交之前，多一道 AI 智能审查"
+              title="AI标书审查，告别废标"
               description="上传招标文件及投标文件，针对六大维度开展智能辅助检查，帮助用户识别投标文件中的潜在问题。"
             />
 

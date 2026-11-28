@@ -1,7 +1,7 @@
 export const siteConfig = {
   brandName: "信鸽投标",
   englishName: "Xinge Bid",
-  slogan: "让 AI 帮你写标书，让每一次投标更高效",
+  slogan: "信鸽投标，使命必达",
   brandDescription:
     "从招标文件解析到标书智能生成，再到投标文件多维度审查，信鸽投标为企业提供一站式 AI 投标辅助工具。",
   /**

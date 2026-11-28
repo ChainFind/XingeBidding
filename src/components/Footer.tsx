@@ -90,7 +90,7 @@ export function Footer() {
             © {year} {siteConfig.copyrightOwner}　保留所有权利
           </p>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>让 AI 帮你写标书，让每一次投标更高效。</span>
+            <span>信鸽投标，使命必达。</span>
             {siteConfig.icp ? (
               <a
                 href="https://beian.miit.gov.cn/"
