@@ -6,12 +6,12 @@ import { SectionHeading } from "@/components/SectionHeading";
 const items = [
   {
     icon: FileText,
-    title: "我的文档",
-    description: "集中管理正在编制与已归档的投标文档。",
+    title: "招标文件",
+    description: "集中管理已下载与历史归档的招标文件，随时调用。",
   },
   {
     icon: FolderOpen,
-    title: "商务素材",
+    title: "素材库",
     description: "沉淀企业简介、业绩案例、资质证书等常用素材。",
   },
   {
@@ -39,7 +39,7 @@ export function KnowledgeBaseSection() {
               align="left"
               eyebrow="企业资料管理"
               title="企业资料一次沉淀，投标资料高效复用"
-              description="通过知识库、商务素材及文档管理功能，帮助企业集中管理日常投标所需的资料，减少每次投标的重复整理。"
+              description="通过知识库、素材库及招标文件管理功能，帮助企业集中管理日常投标所需的资料，减少每次投标的重复整理。"
             />
             <p className="mt-6 rounded-xl border border-brand/15 bg-brand-light/60 p-4 text-sm leading-7 text-brand-dark">
               资料越完整，AI 生成的内容越贴近企业真实情况 —— 这也是企业知识库真正的价值。
