@@ -2,6 +2,6 @@ User-agent: *
 Allow: /
 
 # 百度站长平台推荐：声明站点主域名
-Host: https://www.xingebid.com
+Host: https://xinge.chainfind.org
 
-Sitemap: https://www.xingebid.com/sitemap.xml
+Sitemap: https://xinge.chainfind.org/sitemap.xml

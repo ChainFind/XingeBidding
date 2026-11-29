@@ -29,7 +29,7 @@ export const siteConfig = {
   /** 公安备案号，可选 */
   policeRecord: "",
   /** 客服邮箱（此处与 contact.ts 保持同步维护即可） */
-  siteDomain: "https://www.xingebid.com",
+  siteDomain: "https://xinge.chainfind.org",
   copyrightOwner: "信鸽投标",
 } as const;
 

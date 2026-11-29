@@ -277,7 +277,7 @@ bidReview: { src: "/images/bid-review.png", webpSrc: "/images/bid-review.webp", 
 
 ### 2. 上线前必做
 
-1. 域名：把 `index.html` / `robots.txt` / `sitemap.xml` 中的 `https://www.xingebid.com` 换成实际域名；
+1. 域名：站点当前的正式域名是 `https://xinge.chainfind.org`，已写入 `index.html`（canonical / og:url / JSON-LD）、`public/robots.txt`、`public/sitemap.xml`、`src/config/site.ts → siteDomain`。**换域名时这 4 处必须一起改**，且全站只能有一个 canonical 域名（指向不存在的域名会导致搜索引擎丢弃 canonical、拒绝收录）；
 2. 在百度搜索资源平台 / Google Search Console 提交 `sitemap.xml`，并按需做域名验证（可把验证 meta 加到 `index.html`）；
 3. 服务端保证任意路径回退到 `index.html`（SPA 路由/锚点），404 返回真实 404 状态码；
 4. 如果有备案号，填入 `site.ts → icp`，页脚会自动展示并链接到工信部；

@@ -4,20 +4,20 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
-    <loc>https://www.xingebid.com/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://xinge.chainfind.org/</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://www.xingebid.com/images/og-cover.png</image:loc>
+      <image:loc>https://xinge.chainfind.org/images/og-cover.png</image:loc>
       <image:title>信鸽投标：AI 智能标书写作与标书审查系统</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.xingebid.com/images/ai-writing.png</image:loc>
+      <image:loc>https://xinge.chainfind.org/images/ai-writing.png</image:loc>
       <image:title>信鸽投标 AI 标书写作产品界面</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.xingebid.com/images/bid-review.png</image:loc>
+      <image:loc>https://xinge.chainfind.org/images/bid-review.png</image:loc>
       <image:title>信鸽投标 AI 标书审查产品界面</image:title>
     </image:image>
   </url>
