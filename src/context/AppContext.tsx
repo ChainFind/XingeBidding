@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -14,7 +15,7 @@ import { trackEvent, type AnalyticsEventName } from "@/lib/analytics";
 type AppContextValue = {
   openContact: (request?: Omit<ContactRequest, "mode"> & { mode?: ContactRequest["mode"] }) => void;
   closeContact: () => void;
-  /** 下载客户端安装包；未配置地址时提示联系客服，不会跳转空白页 */
+  /** 下载客户端安装包；优先静态 downloadUrl，其次最新 release 直链，均不可用时提示联系客服 */
   openDownload: (source?: AnalyticsEventName) => void;
 };
 
@@ -29,12 +30,43 @@ function triggerDownload(url: string) {
   link.click();
 }
 
+async function fetchLatestReleaseUrl(): Promise<string | null> {
+  const { repo, assetName, apiBase } = siteConfig.latestRelease;
+  if (!repo) return null;
+  try {
+    const res = await fetch(`${apiBase}/repos/${repo}/releases`);
+    if (!res.ok) return null;
+    const releases = await res.json();
+    if (!Array.isArray(releases) || releases.length === 0) return null;
+    const latest = releases.find((r: { prerelease?: boolean }) => !r.prerelease) ?? releases[0];
+    const asset = latest?.assets?.find((a: { name?: string; browser_download_url?: string }) => a.name === assetName);
+    return asset?.browser_download_url ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const { notify } = useToast();
   const [contactOpen, setContactOpen] = useState(false);
   const [contactRequest, setContactRequest] = useState<ContactRequest | null>(
     null,
   );
+  const [latestUrl, setLatestUrl] = useState<string | null>(null);
+  const [latestResolved, setLatestResolved] = useState(false);
+
+  useEffect(() => {
+    if (siteConfig.downloadUrl) return;
+    let cancelled = false;
+    fetchLatestReleaseUrl().then((url) => {
+      if (cancelled) return;
+      setLatestUrl(url);
+      setLatestResolved(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const openContact = useCallback<AppContextValue["openContact"]>(
     (request = {}) => {
@@ -58,6 +90,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
         triggerDownload(siteConfig.downloadUrl);
         return;
       }
+      if (latestUrl) {
+        triggerDownload(latestUrl);
+        return;
+      }
+      if (!latestResolved) {
+        notify("正在获取最新安装包地址，请稍后再次点击", { tone: "info" });
+        return;
+      }
       notify(downloadFallbackMessage, {
         tone: "warning",
         action: {
@@ -66,7 +106,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         },
       });
     },
-    [notify, openContact],
+    [notify, openContact, latestUrl, latestResolved],
   );
 
   const value = useMemo(
