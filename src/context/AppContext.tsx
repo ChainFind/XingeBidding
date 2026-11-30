@@ -48,6 +48,20 @@ function pickLatestRelease(releases: ReleaseInfo[]): ReleaseInfo | null {
   return [...pool].sort(newestFirst)[0] ?? null;
 }
 
+/** 构建时解析的安装包快照（scripts/fetch-latest-release.mjs 生成，同源静态文件） */
+async function fetchBuildTimeReleaseUrl(): Promise<string | null> {
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}latest-release.json`, {
+      cache: "no-cache",
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { url?: string };
+    return typeof data?.url === "string" && data.url ? data.url : null;
+  } catch {
+    return null;
+  }
+}
+
 async function fetchLatestReleaseUrl(): Promise<string | null> {
   const { repo, assetName, apiBase } = siteConfig.latestRelease;
   if (!repo) return null;
@@ -81,11 +95,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (siteConfig.downloadUrl) return;
     let cancelled = false;
-    fetchLatestReleaseUrl().then((url) => {
+    (async () => {
+      // 1) 动态获取：API 可用时拿到真正最新的 release
+      const url = await fetchLatestReleaseUrl();
+      // 2) 兜底：构建时解析的安装包快照（不受 API 限流/不可用影响）
+      const resolved = url ?? (await fetchBuildTimeReleaseUrl());
       if (cancelled) return;
-      setLatestUrl(url);
+      setLatestUrl(resolved);
       setLatestResolved(true);
-    });
+    })();
     return () => {
       cancelled = true;
     };

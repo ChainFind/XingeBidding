@@ -6,7 +6,7 @@
   "description": "信鸽投标（Xinge Bid）官方产品营销网站",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/fetch-latest-release.mjs && tsc --noEmit && vite build && node scripts/prerender.mjs",
     "prerender": "node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"

@@ -1,6 +1,7 @@
 node_modules
 dist
 dist-ssr
+public/latest-release.json
 *.local
 .DS_Store
 Thumbs.db

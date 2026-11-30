@@ -14,7 +14,10 @@ export const siteConfig = {
   /**
    * 自动从 AtomGit Releases 获取最新安装包下载地址。
    * 仅当 downloadUrl 留空时启用；repo 留空则禁用自动获取，回退到联系客服兜底。
-   * 发版后页面无需改代码，按钮自动指向最新 release 的 asset。
+   * 页面上会动态请求 API 获取最新 release；同时 npm run build 会执行
+   * scripts/fetch-latest-release.mjs 把当时最新的安装包地址快照到
+   * public/latest-release.json 随站点部署——API 限流/不可用时按钮仍可用。
+   * 发版后重新构建部署即可，无需手改代码。
    */
   latestRelease: {
     repo: "findchain/XingeBidding",
