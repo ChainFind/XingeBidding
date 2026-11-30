@@ -30,17 +30,40 @@ function triggerDownload(url: string) {
   link.click();
 }
 
+type ReleaseAsset = { name?: string; browser_download_url?: string };
+type ReleaseInfo = { prerelease?: boolean; created_at?: string; assets?: ReleaseAsset[] };
+
+function findAssetUrl(release: ReleaseInfo | null | undefined, assetName: string): string | null {
+  const asset = release?.assets?.find((a) => a.name === assetName);
+  return asset?.browser_download_url ?? null;
+}
+
+/** /releases 列表按创建时间升序返回，取最新一条：优先非 prerelease，按 created_at 比较 */
+function pickLatestRelease(releases: ReleaseInfo[]): ReleaseInfo | null {
+  if (releases.length === 0) return null;
+  const newestFirst = (a: ReleaseInfo, b: ReleaseInfo) =>
+    new Date(b.created_at ?? 0).getTime() - new Date(a.created_at ?? 0).getTime();
+  const stable = releases.filter((r) => !r.prerelease);
+  const pool = stable.length > 0 ? stable : releases;
+  return [...pool].sort(newestFirst)[0] ?? null;
+}
+
 async function fetchLatestReleaseUrl(): Promise<string | null> {
   const { repo, assetName, apiBase } = siteConfig.latestRelease;
   if (!repo) return null;
   try {
-    const res = await fetch(`${apiBase}/repos/${repo}/releases`);
-    if (!res.ok) return null;
-    const releases = await res.json();
-    if (!Array.isArray(releases) || releases.length === 0) return null;
-    const latest = releases.find((r: { prerelease?: boolean }) => !r.prerelease) ?? releases[0];
-    const asset = latest?.assets?.find((a: { name?: string; browser_download_url?: string }) => a.name === assetName);
-    return asset?.browser_download_url ?? null;
+    // 1) 首选 /releases/latest：服务端直接返回最新非 prerelease release
+    const latestRes = await fetch(`${apiBase}/repos/${repo}/releases/latest`);
+    if (latestRes.ok) {
+      const url = findAssetUrl((await latestRes.json()) as ReleaseInfo, assetName);
+      if (url) return url;
+    }
+    // 2) 兜底 /releases 列表：需按 created_at 选最新，不能取数组第一项
+    const listRes = await fetch(`${apiBase}/repos/${repo}/releases`);
+    if (!listRes.ok) return null;
+    const releases = (await listRes.json()) as ReleaseInfo[];
+    if (!Array.isArray(releases)) return null;
+    return findAssetUrl(pickLatestRelease(releases), assetName);
   } catch {
     return null;
   }
